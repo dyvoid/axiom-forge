@@ -17,6 +17,14 @@ packages/
 
 The backend is a lightweight Node.js/Express server that runs on `127.0.0.1`. It accepts a `--project` CLI argument pointing to the target markdown directory.
 
+### Local Request Guard
+`localRequestGuard` (`localGuard.ts`), mounted by `createApp` (`app.ts`) ahead of every body parser and route, refuses with `403` any request that:
+- has a `Host` header whose hostname is not `127.0.0.1`, `localhost` or `[::1]` (any port). This defeats DNS rebinding, and also refuses LAN access by IP if the server is bound beyond loopback;
+- carries `Sec-Fetch-Site: cross-site`;
+- is not `GET`/`HEAD`/`OPTIONS` and carries an `Origin` outside the loopback origins on ports `3000` and `5273`. `Origin: null` is refused; a missing `Origin` (curl, scripts) is allowed.
+
+Forwarding headers are never consulted. The Vite proxy must keep `changeOrigin: false` so the browser's `Host` reaches the API. See [ADR-0023](adr/0023-local-request-guard.md).
+
 ### `projectStore` (In-Memory Index)
 Because the app does not watch the filesystem (no `chokidar`), it relies on a live in-memory index built on startup.
 - Scans the folder, reads all `.md` files, and validates them via `shared/parser.ts`.
