@@ -48,6 +48,7 @@ part of the active sequence.
 
 | Feature | Status | ADR | Notes |
 |---|---|---|---|
+| Local Request Guard | Accepted | [ADR-0023](adr/0023-local-request-guard.md) | Host, Origin and `Sec-Fetch-Site` checks ahead of every route; defeats DNS rebinding and CSRF against the loopback API |
 | Schema Index | Accepted | [ADR-0019](adr/0019-schema-index.md) | `createSchemaIndex` in `shared`; folder ↔ type and role → section lookups built once per schema load, held by `ProjectStore` and `ProjectContext`. Unblocks #1 |
 | Folio Cover Image | Accepted | [ADR-0018](adr/0018-folio-cover-image.md) | Obsidian-native preface embeds, secure vault-path serving, uploads, optional shared-image deletion, infobox display, and preview-card thumbnails |
 | Consolidate Folio Validation Rules | Accepted | [ADR-0009](adr/0009-consolidate-folio-validation-rules.md) | One `validateAgainstSchema` engine; `mode` selects severity, read stays lenient |
