@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { hostnameOf, localRequestGuard, loopbackOrigins } from './localGuard.js';
 import { createApp } from './app.js';
-import { ProjectStore } from './projectStore.js';
+import { ProjectRegistry } from './projectRegistry.js';
 
 // ── Unit: hostnameOf ─────────────────────────────────────────
 
@@ -164,9 +164,9 @@ describe('createApp', () => {
 		await writeFile(join(tmpDir, 'config.json'), JSON.stringify(SYNTH_CONFIG), 'utf-8');
 		await writeFile(join(tmpDir, 'schema.json'), JSON.stringify(SYNTH_SCHEMA), 'utf-8');
 		await mkdir(join(tmpDir, 'Alphas'), { recursive: true });
-		const store = new ProjectStore(tmpDir);
-		await store.load();
-		app = createApp(store);
+		const registry = new ProjectRegistry(join(tmpDir, 'home', 'projects.json'));
+		await registry.init({ projectPath: tmpDir });
+		app = createApp(registry);
 	});
 
 	afterEach(async () => {
